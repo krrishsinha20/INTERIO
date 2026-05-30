@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+torch
+nest-asyncio
+pillow
+diffusers
+transformers
+accelerate
+controlnet-aux

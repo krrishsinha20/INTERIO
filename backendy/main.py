@@ -2,7 +2,6 @@ import io, base64, time, traceback
 import torch
 import nest_asyncio
 import uvicorn
-from pyngrok import ngrok, conf
 from fastapi import FastAPI, File, UploadFile, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -16,20 +15,22 @@ from fastapi.responses import StreamingResponse
 
 nest_asyncio.apply()
 
-print("⏳ Loading models...")
+print("Loading models...")
 t0 = time.time()
 
 dtype = torch.float16
 canny_detector = CannyDetector()
 
-CONTROLNET_PATH = "/content/Mydrive/MyDrive/ai interior/controlnetcannysdxl/snapshots/eb115a19a10d14909256db740ed109532ab1483c"
-SDXL_PATH       = "/content/Mydrive/MyDrive/ai interior/sdxlmainmodel/snapshots/462165984030d82259a11f4367a4eed129e94a7b"
+CONTROLNET_PATH = r"C:/Users/KRRISH/Desktop/AI Interior Designer/ai interior models/controlnetcannysdxl/snapshots/eb115a19a10d14909256db740ed109532ab1483c"
+
+SDXL_PATH = r"C:/Users/KRRISH/Desktop/AI Interior Designer/ai interior models/sdxlmainmodel/snapshots/462165984030d82259a11f4367a4eed129e94a7b"
 
 
 controlnet = ControlNetModel.from_pretrained(
     CONTROLNET_PATH,
     local_files_only=True,
     torch_dtype=dtype,
+    use_safetensors=True
 )
 
 pipeline = StableDiffusionXLControlNetPipeline.from_pretrained(
@@ -43,14 +44,14 @@ pipeline = StableDiffusionXLControlNetPipeline.from_pretrained(
 
 pipeline.enable_attention_slicing()
 
-print(f"✅ Models loaded in {time.time()-t0:.1f}s")
+print(f"Models loaded in {time.time()-t0:.1f}s")
 
 pipeline.enable_attention_slicing()
 pipeline.vae.enable_slicing()
 pipeline.vae.enable_tiling()
 pipeline = pipeline.to("cuda")
 
-print(f"✅ Models loaded in {time.time()-t0:.1f}s")
+print(f"Models loaded in {time.time()-t0:.1f}s")
 
 app = FastAPI(title="AI Interior Designer API", version="1.0.0")
 
@@ -128,12 +129,10 @@ async def redesign(
             controlnet_conditioning_scale=controlnet_scale,
         ).images[0]
 
-        # ✅ Pehle buffer mein save karo
         buf = io.BytesIO()
         result.save(buf, format="PNG")
         buf.seek(0)
 
-        # ✅ Phir sab kuch delete karo — sahi order
         del raw, room, edges, result
         torch.cuda.empty_cache()
         gc.collect()

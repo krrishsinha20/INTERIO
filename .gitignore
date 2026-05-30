@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual Environment
+krrish/
+venv/
+.venv/
+
+# Environment Variables
+.env
+
+#model size huge
+
+ai interior models/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# Build folders
+dist/
+build/
+
+# OS Files
+.DS_Store
+Thumbs.db
