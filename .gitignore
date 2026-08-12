@@ -4,6 +4,9 @@ __pycache__/
 *.pyo
 *.pyd
 
+# Jupyter Notebooks
+*.ipynb
+
 # Virtual Environment
 krrish/
 venv/
@@ -12,9 +15,11 @@ venv/
 # Environment Variables
 .env
 
-#model size huge
-
+# AI Model weights (too large for Git)
 ai interior models/
+
+# Node modules
+node_modules/
 
 # VS Code
 .vscode/

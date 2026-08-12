@@ -67,10 +67,10 @@ export default function App() {
         {/* Title */}
         <div style={s.titleRow}>
           <span style={s.ornament}>✦</span>
-          <h1 style={s.title}>AI INTERIO</h1>
+          <h1 style={s.title}>INTERIO</h1>
           <span style={s.ornament}>✦</span>
         </div>
-        <p style={s.sub}>Interior redesign, reimagined by AI</p>
+        <p style={s.sub}>Now AI is your new interior designer for your living space</p>
 
         {/* DUAL BOXES — always visible */}
         <div style={s.dualRow}>
